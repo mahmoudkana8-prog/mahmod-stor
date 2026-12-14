@@ -240,8 +240,8 @@
   <script>
     function sendToWhatsApp(text) {
       var phone = '963940069202';
-      var url = 'https://whatsapp.com' + phone + '&text=' + encodeURIComponent(text);
-      window.location.href = url;
+      var baseUrl = ['https:', '', 'wa.me', phone].join('/');
+      window.location.href = baseUrl + '?text=' + encodeURIComponent(text);
     }
 
     function orderUC(pack, price) {
