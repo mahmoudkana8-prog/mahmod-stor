@@ -3,298 +3,220 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>محمود ستور | للشحن الفوري والخدمات الرقمية</title>
+    <title>محمود ستور - شحن ألعاب وتحويل رصيد</title>
     <style>
-        * {
-            box-sizing: border-box;
-            font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
-        }
         body {
-            background-color: #090d16;
-            color: #f8fafc;
+            background-color: #0b0f19;
+            color: #ffffff;
+            font-family: system-ui, -apple-system, sans-serif;
             margin: 0;
-            padding: 0;
+            padding: 20px;
             text-align: center;
         }
-        header {
-            background: linear-gradient(180deg, #1e293b 0%, #090d16 100%);
-            padding: 30px 15px 20px;
-            border-bottom: 2px solid #f59e0b;
-        }
-        header h1 {
-            margin: 0;
-            font-size: 30px;
-            color: #f59e0b;
-        }
-        header p {
-            margin: 8px 0 0;
-            color: #94a3b8;
-            font-size: 14px;
+        .header-subtitle {
+            color: #9ca3af;
+            font-size: 15px;
+            margin-bottom: 10px;
         }
         .badge {
             display: inline-block;
-            background: rgba(16, 185, 129, 0.15);
-            color: #10b981;
             border: 1px solid #10b981;
-            padding: 4px 12px;
+            color: #10b981;
+            padding: 5px 15px;
             border-radius: 20px;
-            font-size: 12px;
-            margin-top: 10px;
+            font-size: 13px;
+            margin-bottom: 25px;
         }
         .tabs {
             display: flex;
-            justify-content: center;
             flex-wrap: wrap;
-            gap: 8px;
-            margin: 20px 10px;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
         }
         .tab-btn {
-            background-color: #131b2e;
+            background-color: #161d2f;
             color: #ffffff;
-            border: 1px solid #334155;
-            padding: 12px 18px;
-            border-radius: 10px;
+            border: 1px solid #2d3748;
+            padding: 12px 20px;
+            border-radius: 12px;
             font-size: 15px;
             font-weight: bold;
             cursor: pointer;
+            transition: 0.3s;
         }
         .tab-btn.active {
             background-color: #f59e0b;
-            color: #090d16;
+            color: #000000;
             border-color: #f59e0b;
         }
-        .section {
-            display: none;
-            max-width: 850px;
-            margin: 0 auto;
-            padding: 10px 15px 40px;
-        }
-        .section.active {
-            display: block;
-        }
         .section-title {
-            font-size: 18px;
             color: #f59e0b;
-            margin-bottom: 18px;
-            font-weight: bold;
+            font-size: 20px;
+            margin-bottom: 20px;
         }
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 14px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            max-width: 500px;
+            margin: 0 auto;
         }
         .card {
-            background-color: #131b2e;
-            border: 1px solid #1e293b;
-            border-radius: 14px;
-            padding: 18px 12px;
+            background-color: #161d2f;
+            border: 1px solid #1f2937;
+            border-radius: 15px;
+            padding: 20px 10px;
         }
-        .card .icon {
-            font-size: 26px;
-            margin-bottom: 6px;
+        .card-icon {
+            font-size: 28px;
+            margin-bottom: 10px;
         }
-        .card h3 {
-            margin: 0 0 8px;
+        .card-title {
             font-size: 16px;
-            color: #ffffff;
-        }
-        .price {
-            font-size: 20px;
             font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .card-price {
             color: #10b981;
-            margin-bottom: 14px;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
         }
         .buy-btn {
             background-color: #f59e0b;
-            color: #090d16;
+            color: #000000;
             border: none;
+            width: 90%;
             padding: 10px;
-            border-radius: 8px;
-            font-size: 15px;
+            border-radius: 10px;
             font-weight: bold;
-            width: 100%;
+            font-size: 15px;
             cursor: pointer;
         }
-        .modal-overlay {
+        .buy-btn:active {
+            transform: scale(0.96);
+        }
+        .hidden {
             display: none;
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(0, 0, 0, 0.85);
-            z-index: 1000;
-            justify-content: center;
-            align-items: center;
-            padding: 15px;
-        }
-        .modal-box {
-            background: #131b2e;
-            border: 2px solid #f59e0b;
-            border-radius: 16px;
-            padding: 22px 18px;
-            width: 100%;
-            max-width: 380px;
-            text-align: center;
-        }
-        .modal-box h2 {
-            margin: 0 0 12px;
-            color: #f59e0b;
-            font-size: 20px;
-        }
-        .modal-details {
-            background: #090d16;
-            padding: 10px;
-            border-radius: 8px;
-            margin-bottom: 14px;
-            border: 1px solid #1e293b;
-        }
-        .modal-details p {
-            margin: 4px 0;
-            font-size: 15px;
-        }
-        .input-group {
-            text-align: right;
-            margin-bottom: 16px;
-        }
-        .input-group label {
-            display: block;
-            margin-bottom: 6px;
-            font-size: 14px;
-            color: #cbd5e1;
-        }
-        .input-group input {
-            width: 100%;
-            padding: 12px;
-            border-radius: 8px;
-            border: 1px solid #334155;
-            background: #090d16;
-            color: #ffffff;
-            font-size: 16px;
-            text-align: center;
-        }
-        .modal-actions {
-            display: flex;
-            gap: 10px;
-        }
-        .confirm-btn {
-            flex: 2;
-            background-color: #25d366;
-            color: #ffffff;
-            border: none;
-            padding: 12px;
-            border-radius: 8px;
-            font-size: 15px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-        .cancel-btn {
-            flex: 1;
-            background-color: #334155;
-            color: #ffffff;
-            border: none;
-            padding: 12px;
-            border-radius: 8px;
-            font-size: 14px;
-            cursor: pointer;
-        }
-        footer {
-            background-color: #060910;
-            padding: 18px 15px;
-            color: #94a3b8;
-            font-size: 13px;
-            border-top: 1px solid #1e293b;
-            margin-top: 20px;
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <h1>محمود ستور 👑</h1>
-        <p>السرعة والأمان في شحن الألعاب وتحويل الرصيد</p>
-        <div class="badge">⚡ شحن فوري ومباشر</div>
-    </header>
+    <div class="header-subtitle">السرعة والأمان في شحن الألعاب وتحويل الرصيد</div>
+    <div class="badge">⚡ شحن فوري ومباشر</div>
 
     <div class="tabs">
-        <button type="button" class="tab-btn active" onclick="openTab('pubg', this)">شدات ببجي 🟡</button>
-        <button type="button" class="tab-btn" onclick="openTab('freefire', this)">مجوهرات فري فاير 💎</button>
-        <button type="button" class="tab-btn" onclick="openTab('balance', this)">سيريتل و MTN 📱</button>
+        <button class="tab-btn active" onclick="showTab('pubg', this)">🟡 شدات ببجي</button>
+        <button class="tab-btn" onclick="showTab('ff', this)">💎 مجوهرات فري فاير</button>
+        <button class="tab-btn" onclick="showTab('telecom', this)">📱 سيريتل و MTN</button>
     </div>
 
-    <div id="pubg" class="section active">
-        <div class="section-title">اختر باقة شدات ببجي موبايل</div>
+    <!-- قسم ببجي -->
+    <div id="pubg" class="tab-content">
+        <h2 class="section-title">اختر باقة شدات ببجي موبايل</h2>
         <div class="grid">
             <div class="card">
-                <div class="icon">🪙</div>
-                <h3>60 شدة</h3>
-                <div class="price">$0.90</div>
-                <button type="button" class="buy-btn" onclick="openModal('شدات ببجي - 60 شدة', '$0.90', 'ID')">شراء الآن</button>
+                <div class="card-icon">🪙</div>
+                <div class="card-title">60 شدة</div>
+                <div class="card-price">$0.90</div>
+                <button class="buy-btn" onclick="orderWhatsApp('شدات ببجي - 60 شدة بسعر $0.90')">شراء الآن</button>
             </div>
             <div class="card">
-                <div class="icon">🪙</div>
-                <h3>325 شدة</h3>
-                <div class="price">$4.50</div>
-                <button type="button" class="buy-btn" onclick="openModal('شدات ببجي - 325 شدة', '$4.50', 'ID')">شراء الآن</button>
+                <div class="card-icon">🪙</div>
+                <div class="card-title">325 شدة</div>
+                <div class="card-price">$4.50</div>
+                <button class="buy-btn" onclick="orderWhatsApp('شدات ببجي - 325 شدة بسعر $4.50')">شراء الآن</button>
             </div>
             <div class="card">
-                <div class="icon">💰</div>
-                <h3>660 شدة</h3>
-                <div class="price">$9.10</div>
-                <button type="button" class="buy-btn" onclick="openModal('شدات ببجي - 660 شدة', '$9.10', 'ID')">شراء الآن</button>
+                <div class="card-icon">💰</div>
+                <div class="card-title">660 شدة</div>
+                <div class="card-price">$9.10</div>
+                <button class="buy-btn" onclick="orderWhatsApp('شدات ببجي - 660 شدة بسعر $9.10')">شراء الآن</button>
             </div>
             <div class="card">
-                <div class="icon">💰</div>
-                <h3>1800 شدة</h3>
-                <div class="price">$23.00</div>
-                <button type="button" class="buy-btn" onclick="openModal('شدات ببجي - 1800 شدة', '$23.00', 'ID')">شراء الآن</button>
+                <div class="card-icon">💰</div>
+                <div class="card-title">1800 شدة</div>
+                <div class="card-price">$23.00</div>
+                <button class="buy-btn" onclick="orderWhatsApp('شدات ببجي - 1800 شدة بسعر $23.00')">شراء الآن</button>
             </div>
             <div class="card">
-                <div class="icon">👑</div>
-                <h3>3850 شدة</h3>
-                <div class="price">$46.00</div>
-                <button type="button" class="buy-btn" onclick="openModal('شدات ببجي - 3850 شدة', '$46.00', 'ID')">شراء الآن</button>
+                <div class="card-icon">👑</div>
+                <div class="card-title">3850 شدة</div>
+                <div class="card-price">$46.00</div>
+                <button class="buy-btn" onclick="orderWhatsApp('شدات ببجي - 3850 شدة بسعر $46.00')">شراء الآن</button>
             </div>
         </div>
     </div>
 
-    <div id="freefire" class="section">
-        <div class="section-title">اختر باقة مجوهرات فري فاير</div>
+    <!-- قسم فري فاير -->
+    <div id="ff" class="tab-content hidden">
+        <h2 class="section-title">اختر باقة مجوهرات فري فاير</h2>
         <div class="grid">
             <div class="card">
-                <div class="icon">💎</div>
-                <h3>100 + 10 جوهرة</h3>
-                <div class="price">$1.00</div>
-                <button type="button" class="buy-btn" onclick="openModal('مجوهرات فري فاير - 100+10 جوهرة', '$1.00', 'ID')">شراء الآن</button>
+                <div class="card-icon">💎</div>
+                <div class="card-title">100 جوهرة</div>
+                <div class="card-price">$1.10</div>
+                <button class="buy-btn" onclick="orderWhatsApp('فري فاير - 100 جوهرة بسعر $1.10')">شراء الآن</button>
             </div>
             <div class="card">
-                <div class="icon">💎</div>
-                <h3>210 + 21 جوهرة</h3>
-                <div class="price">$2.00</div>
-                <button type="button" class="buy-btn" onclick="openModal('مجوهرات فري فاير - 210+21 جوهرة', '$2.00', 'ID')">شراء الآن</button>
+                <div class="card-icon">💎</div>
+                <div class="card-title">310 جوهرة</div>
+                <div class="card-price">$3.20</div>
+                <button class="buy-btn" onclick="orderWhatsApp('فري فاير - 310 جوهرة بسعر $3.20')">شراء الآن</button>
             </div>
             <div class="card">
-                <div class="icon">💠</div>
-                <h3>530 + 53 جوهرة</h3>
-                <div class="price">$5.00</div>
-                <button type="button" class="buy-btn" onclick="openModal('مجوهرات فري فاير - 530+53 جوهرة', '$5.00', 'ID')">شراء الآن</button>
+                <div class="card-icon">💎</div>
+                <div class="card-title">520 جوهرة</div>
+                <div class="card-price">$5.30</div>
+                <button class="buy-btn" onclick="orderWhatsApp('فري فاير - 520 جوهرة بسعر $5.30')">شراء الآن</button>
             </div>
             <div class="card">
-                <div class="icon">💠</div>
-                <h3>1080 + 108 جوهرة</h3>
-                <div class="price">$9.80</div>
-                <button type="button" class="buy-btn" onclick="openModal('مجوهرات فري فاير - 1080+108 جوهرة', '$9.80', 'ID')">شراء الآن</button>
-            </div>
-            <div class="card">
-                <div class="icon">👑</div>
-                <h3>2200 + 220 جوهرة</h3>
-                <div class="price">$19.50</div>
-                <button type="button" class="buy-btn" onclick="openModal('مجوهرات فري فاير - 2200+220 جوهرة', '$19.50', 'ID')">شراء الآن</button>
+                <div class="card-icon">👑</div>
+                <div class="card-title">1060 جوهرة</div>
+                <div class="card-price">$10.50</div>
+                <button class="buy-btn" onclick="orderWhatsApp('فري فاير - 1060 جوهرة بسعر $10.50')">شراء الآن</button>
             </div>
         </div>
     </div>
 
-    <div id="balance" class="section">
-        <div class="section-title">تحويل رصيد وحدات وكاش (سيريتل / MTN)</div>
+    <!-- قسم سيريتل و MTN -->
+    <div id="telecom" class="tab-content hidden">
+        <h2 class="section-title">تحويل رصيد سيريتل و MTN</h2>
         <div class="grid">
             <div class="card">
-                <div class="icon">🔴</div>
-                <h3>رصيد سيريتل</h3>
-                <div class="price">حسب الطلب</div>
+                <div class="card-icon">📱</div>
+                <div class="card-title">رصيد سيريتل</div>
+                <div class="card-price">حسب الطلب</div>
+                <button class="buy-btn" onclick="orderWhatsApp('تحويل رصيد سيريتل')">اطلب الآن</button>
+            </div>
+            <div class="card">
+                <div class="card-icon">📱</div>
+                <div class="card-title">رصيد MTN</div>
+                <div class="card-price">حسب الطلب</div>
+                <button class="buy-btn" onclick="orderWhatsApp('تحويل رصيد MTN')">اطلب الآن</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ضع رقم الواتساب الخاص بك هنا مع رمز الدولة وبدون علامة + أو أصفار في البداية
+        const myWhatsAppNumber = "963900000000"; 
+
+        function showTab(tabId, btnElement) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabId).classList.remove('hidden');
+            btnElement.classList.add('active');
+        }
+
+        function orderWhatsApp(itemName) {
+            const message = `مرحباً محمود ستور، أرغب بشراء: ${itemName}`;
+            const url = `https://wa.me{myWhatsAppNumber}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+    </script>
+
+</body>
+</html>
