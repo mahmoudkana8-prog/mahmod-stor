@@ -58,7 +58,6 @@
             font-size: 15px;
             font-weight: bold;
             cursor: pointer;
-            transition: 0.3s;
         }
         .tab-btn.active {
             background-color: #f59e0b;
@@ -109,20 +108,18 @@
             font-weight: bold;
             margin-bottom: 15px;
         }
-        .buy-btn {
+        .buy-link {
+            display: block;
             background-color: #f59e0b;
             color: #000000;
-            border: none;
+            text-decoration: none;
             width: 100%;
-            padding: 10px;
+            padding: 12px;
             border-radius: 10px;
             font-size: 15px;
             font-weight: bold;
+            border: none;
             cursor: pointer;
-            transition: 0.2s;
-        }
-        .buy-btn:active {
-            transform: scale(0.96);
         }
         .transfer-box {
             background-color: #161e31;
@@ -160,9 +157,9 @@
     </header>
 
     <div class="tabs">
-        <button class="tab-btn active" onclick="showTab('pubg', this)">🟡 شدات ببجي</button>
-        <button class="tab-btn" onclick="showTab('freefire', this)">💎 مجوهرات فري فاير</button>
-        <button class="tab-btn" onclick="showTab('credit', this)">📱 سيريتل و MTN</button>
+        <button class="tab-btn active" onclick="openTab('pubg', this)">🟡 شدات ببجي</button>
+        <button class="tab-btn" onclick="openTab('freefire', this)">💎 مجوهرات فري فاير</button>
+        <button class="tab-btn" onclick="openTab('credit', this)">📱 سيريتل و MTN</button>
     </div>
 
     <div id="pubg" class="section active">
@@ -172,31 +169,31 @@
                 <div class="card-icon">🪙</div>
                 <div class="card-title">60 شدة</div>
                 <div class="card-price">$0.90</div>
-                <button class="buy-btn" onclick="orderWhatsApp('شدات ببجي - 60 شدة ($0.90)')">شراء الآن</button>
+                <a class="buy-link" href="https://wa.me">شراء الآن</a>
             </div>
             <div class="card">
                 <div class="card-icon">🪙</div>
                 <div class="card-title">325 شدة</div>
                 <div class="card-price">$4.50</div>
-                <button class="buy-btn" onclick="orderWhatsApp('شدات ببجي - 325 شدة ($4.50)')">شراء الآن</button>
+                <a class="buy-link" href="https://wa.me">شراء الآن</a>
             </div>
             <div class="card">
                 <div class="card-icon">💰</div>
                 <div class="card-title">660 شدة</div>
                 <div class="card-price">$9.10</div>
-                <button class="buy-btn" onclick="orderWhatsApp('شدات ببجي - 660 شدة ($9.10)')">شراء الآن</button>
+                <a class="buy-link" href="https://wa.me">شراء الآن</a>
             </div>
             <div class="card">
                 <div class="card-icon">💰</div>
                 <div class="card-title">1800 شدة</div>
                 <div class="card-price">$23.00</div>
-                <button class="buy-btn" onclick="orderWhatsApp('شدات ببجي - 1800 شدة ($23.00)')">شراء الآن</button>
+                <a class="buy-link" href="https://wa.me">شراء الآن</a>
             </div>
             <div class="card">
                 <div class="card-icon">👑</div>
                 <div class="card-title">3850 شدة</div>
                 <div class="card-price">$46.00</div>
-                <button class="buy-btn" onclick="orderWhatsApp('شدات ببجي - 3850 شدة ($46.00)')">شراء الآن</button>
+                <a class="buy-link" href="https://wa.me">شراء الآن</a>
             </div>
         </div>
     </div>
@@ -208,25 +205,25 @@
                 <div class="card-icon">💎</div>
                 <div class="card-title">100 جوهرة</div>
                 <div class="card-price">$1.10</div>
-                <button class="buy-btn" onclick="orderWhatsApp('فري فاير - 100 جوهرة ($1.10)')">شراء الآن</button>
+                <a class="buy-link" href="https://wa.me">شراء الآن</a>
             </div>
             <div class="card">
                 <div class="card-icon">💎</div>
                 <div class="card-title">310 جوهرة</div>
                 <div class="card-price">$3.20</div>
-                <button class="buy-btn" onclick="orderWhatsApp('فري فاير - 310 جوهرة ($3.20)')">شراء الآن</button>
+                <a class="buy-link" href="https://wa.me">شراء الآن</a>
             </div>
             <div class="card">
                 <div class="card-icon">💠</div>
                 <div class="card-title">520 جوهرة</div>
                 <div class="card-price">$5.30</div>
-                <button class="buy-btn" onclick="orderWhatsApp('فري فاير - 520 جوهرة ($5.30)')">شراء الآن</button>
+                <a class="buy-link" href="https://wa.me">شراء الآن</a>
             </div>
             <div class="card">
                 <div class="card-icon">👑</div>
                 <div class="card-title">1060 جوهرة</div>
                 <div class="card-price">$10.50</div>
-                <button class="buy-btn" onclick="orderWhatsApp('فري فاير - 1060 جوهرة ($10.50)')">شراء الآن</button>
+                <a class="buy-link" href="https://wa.me">شراء الآن</a>
             </div>
         </div>
     </div>
@@ -237,44 +234,4 @@
             <div class="form-group">
                 <label>اختر الشبكة:</label>
                 <select id="network">
-                    <option value="سيريتل (Syriatel)">سيريتل (Syriatel)</option>
-                    <option value="إم تي إن (MTN)">إم تي إن (MTN)</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label>رقم الهاتف المراد التحويل إليه:</label>
-                <input type="tel" id="targetPhone" placeholder="مثال: 0940xxxxxx">
-            </div>
-            <div class="form-group">
-                <label>المبلغ المطلوب (ل.س):</label>
-                <input type="number" id="amount" placeholder="أدخل المبلغ">
-            </div>
-            <button class="buy-btn" onclick="orderCredit()">طلب تحويل الرصيد عبر واتساب</button>
-        </div>
-    </div>
-
-    <script>
-        var myWhatsAppNumber = "963940069202";
-
-        function showTab(tabId, btn) {
-            var sections = document.querySelectorAll('.section');
-            for (var i = 0; i < sections.length; i++) {
-                sections[i].classList.remove('active');
-            }
-            var buttons = document.querySelectorAll('.tab-btn');
-            for (var j = 0; j < buttons.length; j++) {
-                buttons[j].classList.remove('active');
-            }
-            document.getElementById(tabId).classList.add('active');
-            btn.classList.add('active');
-        }
-
-        function orderWhatsApp(itemDetails) {
-            var message = "مرحباً محمود ستور، أرغب بطلب:\n*" + itemDetails + "*\n\nيرجى تزويدي بطريقة الدفع.";
-            var url = "https://wa.me" + myWhatsAppNumber + "?text=" + encodeURIComponent(message);
-            window.location.href = url;
-        }
-
-        function orderCredit() {
-            var network = document.getElementById('network').value;
-            var phone = document.getElementById('targetPhone').value.trim();
+0940069202
