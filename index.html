@@ -271,7 +271,7 @@
 
         function orderWhatsApp(itemDetails) {
             var message = "مرحباً محمود ستور، أرغب بطلب:\n*" + itemDetails + "*\n\nيرجى تزويدي بطريقة الدفع.";
-            var url = "https://whatsapp.com" + myWhatsAppNumber + "&text=" + encodeURIComponent(message);
+            var url = "https://wa.me" + myWhatsAppNumber + "?text=" + encodeURIComponent(message);
             window.location.href = url;
         }
 
